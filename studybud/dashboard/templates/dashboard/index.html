@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-grid">
+  <section class="hero-card">
+    <div>
+      <p class="eyebrow">Welcome back</p>
+      <h1>Hi, {{ user.name }} 👋</h1>
+      <p>Your AI study workspace is ready. Upload a document and turn it into learning resources in minutes.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <strong>{{ uploaded_documents }}</strong>
+        <span>Uploaded docs</span>
+      </div>
+      <div class="stat-card">
+        <strong>{{ generated_resources }}</strong>
+        <span>Resources created</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-head">
+      <h2>Upload study material</h2>
+      <a class="btn-link" href="{{ url_for('upload.upload_file') }}">Upload new</a>
+    </div>
+    <p>Supports PDF, PPTX, DOCX, and TXT files.</p>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-head">
+      <h2>Generate learning resources</h2>
+    </div>
+    <form class="generator-form">
+      <div class="chip-list">
+        {% for item in ['Flashcards','MCQ Quiz','One Word Questions','Fill in the Blanks','True / False','Important Questions','2 Mark Answers','5 Mark Answers','Long Answers','Summary Notes','Revision Sheet','Mind Map'] %}
+          <label class="chip"><input type="checkbox"> {{ item }}</label>
+        {% endfor %}
+      </div>
+      <div class="generator-controls">
+        <label>
+          <span>Difficulty</span>
+          <select>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+        </label>
+        <label>
+          <span>Quantity</span>
+          <input type="number" min="1" max="20" value="5">
+        </label>
+      </div>
+      <button type="button" class="primary-btn">Generate resources</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+FLASHCARD_PROMPT = "Create concise flashcards from the given study material."
+MCQ_PROMPT = "Create multiple-choice questions from the given study material."
+QA_PROMPT = "Create questions and answers from the given study material."
+NOTES_PROMPT = "Create summary notes from the given study material."
+MINDMAP_PROMPT = "Create a concise mind map structure from the given study material."

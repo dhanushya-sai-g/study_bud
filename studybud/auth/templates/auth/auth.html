@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-copy">
+    <h1>{{ 'Create your StudyBud account' if mode == 'signup' else 'Welcome back to StudyBud' }}</h1>
+    <p>Upload your notes, generate study resources instantly, and study smarter with AI.</p>
+  </div>
+  <form method="post" class="auth-form">
+    {% if mode == 'signup' %}
+      <label>
+        <span>Full Name</span>
+        <input type="text" name="full_name" placeholder="Alex Morgan" required>
+      </label>
+    {% endif %}
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" placeholder="you@example.com" required>
+    </label>
+    <label>
+      <span>Password</span>
+      <input type="password" name="password" placeholder="At least 6 characters" required>
+    </label>
+    <button type="submit">{{ 'Sign up' if mode == 'signup' else 'Log in' }}</button>
+  </form>
+</div>
+{% endblock %}
